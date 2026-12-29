@@ -19,7 +19,8 @@ pub(crate) async fn create_sqlite(pool: &SqlitePool) -> Result<(), sqlx::Error> 
 
 async fn migrate_mysql(pool: &MySqlPool) -> Result<(), sqlx::Error> {
     let cols: Vec<(String, String)> = sqlx::query_as(
-        "SELECT COLUMN_NAME, COLUMN_TYPE FROM information_schema.COLUMNS
+        "SELECT CAST(COLUMN_NAME AS CHAR), CAST(COLUMN_TYPE AS CHAR)
+         FROM information_schema.COLUMNS
          WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'email_events'",
     )
     .fetch_all(pool)
