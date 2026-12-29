@@ -1,0 +1,9 @@
+services:
+  email-service:
+    build: .
+    image: email-service:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
